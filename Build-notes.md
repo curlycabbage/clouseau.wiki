@@ -5,6 +5,7 @@ _from CouchDb slack, Sat Nov 24, 2019_
 I am also looking for recommendations on how best to deploy and run clouseau with systemd.
 Last week I got clouseau running with Java 6 on a x64 box (yay!) following the 2017 instructions in the cloudant-labs/dreyfus repo wiki. Now I would like to run it as a service from systemd. Assuming clouseau needs to start after couchdb, and restart with couchdb, I have created this, and it works well enough, but also seems a bit janky:
 
+
 ```
 [Unit]
 Description=Cloudant Clousaeu
@@ -19,6 +20,7 @@ Restart=always
 [Install]
 WantedBy=multi-user.target
 ```
+
 
 It seems janky because a) it spawns two java processes, one for maven one for clouseau, b) to customize options like the erlang cookie I have to edit the launcher section of pom.xml, and c) running from source feels wrong.
 In the cloudant-labs/clouseau README, I see reference to a chef role that might have more details on deployment, but that's off in a private repo and inaccessible. I also see references to /opt/clouseau/etc/clouseau.ini, but I am unsure what commands to issue to generate files which I can copy to /opt/clouseau. I tried path/to/clouseau/repo/mvn with no args, and that built some output in ./target, but the jar was not executable from java. Maybe I should use sbt instead?
